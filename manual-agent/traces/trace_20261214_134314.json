@@ -1,0 +1,52 @@
+{
+  "goal": "Порівняй MRR, MAP і nDCG",
+  "model": "gemini-3.5-flash-lite",
+  "stop_reason": "finish",
+  "steps": 4,
+  "llm_calls": 4,
+  "actions": 3,
+  "seconds": 13.5,
+  "final_answer": "MRR (Mean Reciprocal Rank) оцінює якість пошуку за позицією першого релевантного результату, фокусуючись на першому вдалому документі. MAP (Mean Average Precision) усереднює точність (Precision) на позиціях усіх релевантних документів для запиту, що добре підходить для бінарної релевантності. nDCG (Normalized Discounted Cumulative Gain) враховує градуйовану (багаторівневу) релевантність і дисконтує позицію документів, нормуючи результат від 0 до 1 відносно ідеального ранжування.",
+  "trace": [
+    {
+      "step": 1,
+      "action": "lookup_metric",
+      "arguments": {
+        "name": "mrr"
+      },
+      "decision_summary": "Look up MRR to get its definition and properties.",
+      "observation": "mrr: MRR (Mean Reciprocal Rank): середнє за запитами значення 1/rank, де rank це позиція першого релевантного результату; якщо релевантного результату немає, внесок запиту дорівнює 0 (Voorhees, 1999).",
+      "seconds": 3.23
+    },
+    {
+      "step": 2,
+      "action": "lookup_metric",
+      "arguments": {
+        "name": "map"
+      },
+      "decision_summary": "Потрібно отримати інформацію про метрику MAP для порівняння.",
+      "observation": "map: MAP (Mean Average Precision): середнє за запитами значень Average Precision; AP це середнє значень precision у позиціях кожного релевантного документа (Manning et al., 2008, розд. 8.4).",
+      "seconds": 3.09
+    },
+    {
+      "step": 3,
+      "action": "lookup_metric",
+      "arguments": {
+        "name": "ndcg"
+      },
+      "decision_summary": "Отримати визначення для nDCG для завершення порівняння метрик.",
+      "observation": "ndcg: nDCG: DCG підсумовує релевантність документів з дисконтом за позицією (ділення на log2 позиції), а потім нормується на DCG ідеального ранжування, тому значення лежить від 0 до 1; підтримує градуйовану релевантність (Järvelin, Kekäläinen, 2002).",
+      "seconds": 3.53
+    },
+    {
+      "step": 4,
+      "action": "finish",
+      "arguments": {
+        "answer": "MRR (Mean Reciprocal Rank) оцінює якість пошуку за позицією першого релевантного результату, фокусуючись на першому вдалому документі. MAP (Mean Average Precision) усереднює точність (Precision) на позиціях усіх релевантних документів для запиту, що добре підходить для бінарної релевантності. nDCG (Normalized Discounted Cumulative Gain) враховує градуйовану (багаторівневу) релевантність і дисконтує позицію документів, нормуючи результат від 0 до 1 відносно ідеального ранжування."
+      },
+      "decision_summary": "Маємо всі необхідні дані про MRR, MAP та nDCG для їх порівняння.",
+      "observation": null,
+      "seconds": 3.65
+    }
+  ]
+}

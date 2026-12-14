@@ -1,0 +1,6 @@
+All checks passed!
+  ▸ uv run ruff format . --check
+13 files already formatted
+  ▸ uv run codespell
+  ▸ uv run ty check .
+All checks passed!
