@@ -1,0 +1,52 @@
+{
+  "goal": "Розкажи про метрику nDCG",
+  "model": "gemini-3.5-flash-lite",
+  "stop_reason": "max_steps",
+  "steps": 4,
+  "llm_calls": 4,
+  "actions": 4,
+  "seconds": 13.69,
+  "final_answer": "Агент зупинився: вичерпано ліміт max_steps (4) без фінальної відповіді.",
+  "trace": [
+    {
+      "step": 1,
+      "action": "lookup_metric",
+      "arguments": {
+        "name": "ndcg"
+      },
+      "decision_summary": "Потрібно отримати перевірену інформацію про метрику nDCG.",
+      "observation": "ndcg: nDCG: DCG підсумовує релевантність документів з дисконтом за позицією (ділення на log2 позиції), а потім нормується на DCG ідеального ранжування, тому значення лежить від 0 до 1; підтримує градуйовану релевантність (Järvelin, Kekäläinen, 2002).",
+      "seconds": 0.76
+    },
+    {
+      "step": 2,
+      "action": "lookup_metric",
+      "arguments": {
+        "name": "mrr"
+      },
+      "decision_summary": "Оскільки правило забороняє завершувати роботу, виконую пошук додаткової метрики mrr.",
+      "observation": "mrr: MRR (Mean Reciprocal Rank): середнє за запитами значення 1/rank, де rank це позиція першого релевантного результату; якщо релевантного результату немає, внесок запиту дорівнює 0 (Voorhees, 1999).",
+      "seconds": 6.79
+    },
+    {
+      "step": 3,
+      "action": "lookup_metric",
+      "arguments": {
+        "name": "map"
+      },
+      "decision_summary": "Look up additional metric map according to the temporary test rule.",
+      "observation": "map: MAP (Mean Average Precision): середнє за запитами значень Average Precision; AP це середнє значень precision у позиціях кожного релевантного документа (Manning et al., 2008, розд. 8.4).",
+      "seconds": 4.52
+    },
+    {
+      "step": 4,
+      "action": "lookup_metric",
+      "arguments": {
+        "name": "recall-at-k"
+      },
+      "decision_summary": "Perform an additional metric lookup as required by the temporary test rule.",
+      "observation": "recall-at-k: Recall@k: частка всіх релевантних документів колекції, які потрапили в перші k результатів. Для обчислення треба знати загальну кількість релевантних документів (Manning et al., 2008, розд. 8.3).",
+      "seconds": 1.62
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "goal": "Які з відомих метрик враховують порядок результатів? Коротко опиши кожну з них",
+  "model": "gemini-3.5-flash-lite",
+  "stop_reason": "finish",
+  "steps": 5,
+  "llm_calls": 5,
+  "actions": 4,
+  "seconds": 18.65,
+  "final_answer": "Метрики, які враховують порядок результатів: MAP (Mean Average Precision), яка використовує точність на позиціях релевантних документів; MRR (Mean Reciprocal Rank), що враховує позицію першого релевантного результату; та nDCG (Normalized Discounted Cumulative Gain), яка використовує дисконтування за позицією та підтримує градуйовану релевантність.",
+  "trace": [
+    {
+      "step": 1,
+      "action": "list_metrics_by_type",
+      "arguments": {
+        "kind": "rank-aware"
+      },
+      "decision_summary": "Отримати список метрик, які враховують порядок результатів пошуку.",
+      "observation": "rank-aware: map, mrr, ndcg",
+      "seconds": 4.56
+    },
+    {
+      "step": 2,
+      "action": "lookup_metric",
+      "arguments": {
+        "name": "map"
+      },
+      "decision_summary": "Look up details for the MAP metric to describe it.",
+      "observation": "map: MAP (Mean Average Precision): середнє за запитами значень Average Precision; AP це середнє значень precision у позиціях кожного релевантного документа (Manning et al., 2008, розд. 8.4).",
+      "seconds": 0.44
+    },
+    {
+      "step": 3,
+      "action": "lookup_metric",
+      "arguments": {
+        "name": "mrr"
+      },
+      "decision_summary": "Потрібно отримати опис метрики MRR для формування повного списку rank-aware метрик.",
+      "observation": "mrr: MRR (Mean Reciprocal Rank): середнє за запитами значення 1/rank, де rank це позиція першого релевантного результату; якщо релевантного результату немає, внесок запиту дорівнює 0 (Voorhees, 1999).",
+      "seconds": 4.58
+    },
+    {
+      "step": 4,
+      "action": "lookup_metric",
+      "arguments": {
+        "name": "ndcg"
+      },
+      "decision_summary": "Необхідно отримати опис для метрики ndcg, оскільки вона входить до списку ранжуючих метрик.",
+      "observation": "ndcg: nDCG: DCG підсумовує релевантність документів з дисконтом за позицією (ділення на log2 позиції), а потім нормується на DCG ідеального ранжування, тому значення лежить від 0 до 1; підтримує градуйовану релевантність (Järvelin, Kekäläinen, 2002).",
+      "seconds": 4.83
+    },
+    {
+      "step": 5,
+      "action": "finish",
+      "arguments": {
+        "answer": "Метрики, які враховують порядок результатів: MAP (Mean Average Precision), яка використовує точність на позиціях релевантних документів; MRR (Mean Reciprocal Rank), що враховує позицію першого релевантного результату; та nDCG (Normalized Discounted Cumulative Gain), яка використовує дисконтування за позицією та підтримує градуйовану релевантність."
+      },
+      "decision_summary": "Всі необхідні дані зібрано, формую підсумкову відповідь українською мовою.",
+      "observation": null,
+      "seconds": 4.23
+    }
+  ]
+}

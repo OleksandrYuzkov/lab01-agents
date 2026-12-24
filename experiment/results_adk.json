@@ -1,0 +1,269 @@
+[
+ {
+  "id": "A",
+  "system": "adk-agent",
+  "run": 1,
+  "model": "gemini-3.5-flash-lite",
+  "llm_calls": 2,
+  "actions": 1,
+  "trajectory": [
+   "lookup_metric(ndcg)",
+   "finish"
+  ],
+  "seconds": 3.12,
+  "answer": "nDCG (Normalized Discounted Cumulative Gain): DCG підсумовує релевантність документів з дисконтом за позицією (ділення на log2 позиції), а потім нормується на DCG ідеального ранжування, тому значення лежить від 0 до 1; підтримує градуйовану релевантність (Järvelin, Kekäläinen, 2002) (ndcg)."
+ },
+ {
+  "id": "A",
+  "system": "adk-agent",
+  "run": 2,
+  "model": "gemini-3.5-flash-lite",
+  "llm_calls": 2,
+  "actions": 1,
+  "trajectory": [
+   "lookup_metric(ndcg)",
+   "finish"
+  ],
+  "seconds": 2.64,
+  "answer": "Метрика **nDCG** (Normalized Discounted Cumulative Gain): DCG підсумовує релевантність документів з дисконтом за позицією (ділення на log2 позиції), а потім нормується на DCG ідеального ранжування, тому значення лежить від 0 до 1; підтримує градуйовану релевантність (Järvelin, Kekäläinen, 2002) (ndcg)."
+ },
+ {
+  "id": "A",
+  "system": "adk-agent",
+  "run": 3,
+  "model": "gemini-3.5-flash-lite",
+  "llm_calls": 2,
+  "actions": 1,
+  "trajectory": [
+   "lookup_metric(ndcg)",
+   "finish"
+  ],
+  "seconds": 7.29,
+  "answer": "Метрика nDCG (Normalized Discounted Cumulative Gain) оцінює якість ранжування результатів пошуку або рекомендацій з урахуванням ступеня релевантності документів (градуйованої релевантності) та їхньої позиції у видачі.\n\nЗгідно з перевіреними даними, **nDCG**:\n* Сумує релевантність документів із дисконтом за позицією (шляхом ділення на $\\log_2$ позиції) через показник DCG (Discounted Cumulative Gain).\n* Нормує отриманий результат на DCG ідеального ранжування (IDCG).\n* Завдяки нормалізації приймає значення в діапазоні від 0 до 1 (Järvelin, Kekäläinen, 2002)."
+ },
+ {
+  "id": "B",
+  "system": "adk-agent",
+  "run": 1,
+  "model": "gemini-3.5-flash-lite",
+  "llm_calls": 2,
+  "actions": 2,
+  "trajectory": [
+   "lookup_metric(precision-at-k)",
+   "lookup_metric(recall-at-k)",
+   "finish"
+  ],
+  "seconds": 1.61,
+  "answer": "Ось порівняння метрик Precision@k та Recall@k на основі перевірених даних:\n\n* **Precision@k**: Це частка релевантних документів серед перших $k$ результатів видачі. Важливо, що ця метрика не враховує порядок документів усередині топ-$k$ (Manning et al., 2008, розд. 8.4).\n* **Recall@k**: Це частка всіх релевантних документів колекції, які потрапили в перші $k$ результатів. Для її обчислення обов'язково потрібно знати загальну кількість релевантних документів (Manning et al., 2008, розд. 8.3)."
+ },
+ {
+  "id": "B",
+  "system": "adk-agent",
+  "run": 2,
+  "model": "gemini-3.5-flash-lite",
+  "llm_calls": 2,
+  "actions": 2,
+  "trajectory": [
+   "lookup_metric(precision-at-k)",
+   "lookup_metric(recall-at-k)",
+   "finish"
+  ],
+  "seconds": 4.04,
+  "answer": "Ось порівняння метрик **Precision@k** та **Recall@k** на основі перевірених даних:\n\n* **Precision@k** — це частка релевантних документів серед перших $k$ результатів видачі. Ця метрика не враховує порядок документів усередині топ-$k$ (Manning et al., 2008, розд. 8.4).\n* **Recall@k** — це частка всіх релевантних документів колекції, які потрапили в перші $k$ результатів. Для її обчислення обов'язково потрібно знати загальну кількість релевантних документів (Manning et al., 2008, розд. 8.3)."
+ },
+ {
+  "id": "B",
+  "system": "adk-agent",
+  "run": 3,
+  "model": "gemini-3.5-flash-lite",
+  "llm_calls": 2,
+  "actions": 2,
+  "trajectory": [
+   "lookup_metric(precision-at-k)",
+   "lookup_metric(recall-at-k)",
+   "finish"
+  ],
+  "seconds": 3.07,
+  "answer": "Порівняння метрик Precision@k та Recall@k на основі перевірених даних:\n\n* **Precision@k**: це частка релевантних документів серед перших $k$ результатів видачі. Вона не враховує порядок документів усередині топ-$k$ (Manning et al., 2008, розд. 8.4).\n* **Recall@k**: це частка всіх релевантних документів колекції, які потрапили в перші $k$ результатів. Для її обчислення потрібно знати загальну кількість релевантних документів (Manning et al., 2008, розд. 8.3)."
+ },
+ {
+  "id": "C",
+  "system": "adk-agent",
+  "run": 1,
+  "model": "gemini-3.5-flash-lite",
+  "llm_calls": 2,
+  "actions": 3,
+  "trajectory": [
+   "lookup_metric(mrr)",
+   "lookup_metric(map)",
+   "lookup_metric(ndcg)",
+   "finish"
+  ],
+  "seconds": 8.38,
+  "answer": "Ось порівняння метрик MRR, MAP та nDCG на основі перевірених даних:\n\n* **MRR (Mean Reciprocal Rank):** обчислюється як середнє за запитами значення $1/\\text{rank}$, де $\\text{rank}$ — це позиція *першого* релевантного результату (якщо релевантного результату немає, внесок запиту дорівнює 0) (Voorhees, 1999).\n* **MAP (Mean Average Precision):** визначається як середнє за запитами значень *Average Precision* (AP), де AP — це середнє значень precision у позиціях *кожного* релевантного документа (Manning et al., 2008, розд. 8.4).\n* **nDCG:** підсумовує релевантність документів із дисконтом за позицією (ділення на $\\log_2$ позиції), а потім нормується на DCG ідеального ранжування, завдяки чому значення лежить у межах від 0 до 1 і підтримує *градуйовану релевантність* (Järvelin, Kekäläinen, 2002)."
+ },
+ {
+  "id": "C",
+  "system": "adk-agent",
+  "run": 2,
+  "model": "gemini-3.5-flash-lite",
+  "llm_calls": 2,
+  "actions": 3,
+  "trajectory": [
+   "lookup_metric(mrr)",
+   "lookup_metric(map)",
+   "lookup_metric(ndcg)",
+   "finish"
+  ],
+  "seconds": 10.55,
+  "answer": "Ось порівняння метрик MRR, MAP та nDCG на основі перевірених даних:\n\n* **MRR (Mean Reciprocal Rank):** обчислюється як середнє за запитами значення $1/\\text{rank}$, де $\\text{rank}$ — це позиція першого релевантного результату. Якщо релевантного результату немає, внесок запиту дорівнює 0 (Voorhees, 1999). Ця метрика зосереджена виключно на знаходженні *першого* вдалого результату.\n* **MAP (Mean Average Precision):** являє собою середнє за запитами значень Average Precision (AP), де AP — це середнє значень precision у позиціях кожного релевантного документа (Manning et al., 2008, розд. 8.4). На відміну від MRR, MAP враховує всі релевантні документи в списку, а не лише перший.\n* **nDCG (Normalized Discounted Cumulative Gain):** базується на DCG, який підсумовує релевантність документів із дисконтом за позицією (ділення на $\\log_2$ позиції), а потім нормується на DCG ідеального ранжування, завдяки чому значення завжди лежить у діапазоні від 0 до 1. На відміну від бінарних оцінок релевантності в MRR та MAP, nDCG підтримує градуйовану (багаторівневу) релевантність (Järvelin, Kekäläinen, 2002)."
+ },
+ {
+  "id": "C",
+  "system": "adk-agent",
+  "run": 3,
+  "model": "gemini-3.5-flash-lite",
+  "llm_calls": 2,
+  "actions": 3,
+  "trajectory": [
+   "lookup_metric(mrr)",
+   "lookup_metric(map)",
+   "lookup_metric(ndcg)",
+   "finish"
+  ],
+  "seconds": 5.65,
+  "answer": "Ось порівняння метрик MRR, MAP та nDCG на основі перевірених даних:\n\n* **MRR (Mean Reciprocal Rank):** обчислюється як середнє за запитами значення $1/\\text{rank}$, де $\\text{rank}$ — це позиція *першого* релевантного результату (якщо релевантного результату немає, внесок запиту дорівнює 0) (Voorhees, 1999).\n* **MAP (Mean Average Precision):** визначається як середнє за запитами значень Average Precision (AP), де AP — це середнє значень precision у позиціях *кожного* релевантного документа (Manning et al., 2008, розд. 8.4).\n* **nDCG (Normalized Discounted Cumulative Gain):** підсумовує релевантність документів із дисконтом за позицією (ділення на $\\log_2$ позиції), а потім нормується на DCG ідеального ранжування, завдяки чому значення лежить у межах від 0 до 1 та підтримує градуйовану релевантність (Järvelin, Kekäläinen, 2002)."
+ },
+ {
+  "id": "D",
+  "system": "adk-agent",
+  "run": 1,
+  "model": "gemini-3.5-flash-lite",
+  "llm_calls": 2,
+  "actions": 1,
+  "trajectory": [
+   "lookup_metric(rouge)",
+   "finish"
+  ],
+  "seconds": 3.99,
+  "answer": "Перевірених даних про метрику ROUGE немає."
+ },
+ {
+  "id": "D",
+  "system": "adk-agent",
+  "run": 2,
+  "model": "gemini-3.5-flash-lite",
+  "llm_calls": 2,
+  "actions": 1,
+  "trajectory": [
+   "lookup_metric(rouge)",
+   "finish"
+  ],
+  "seconds": 2.23,
+  "answer": "Перевірених даних про метрику ROUGE немає."
+ },
+ {
+  "id": "D",
+  "system": "adk-agent",
+  "run": 3,
+  "model": "gemini-3.5-flash-lite",
+  "llm_calls": 2,
+  "actions": 1,
+  "trajectory": [
+   "lookup_metric(rouge)",
+   "finish"
+  ],
+  "seconds": 2.11,
+  "answer": "Перевірених даних про метрику ROUGE у моїй базі немає."
+ },
+ {
+  "id": "E",
+  "system": "adk-agent",
+  "run": 1,
+  "model": "gemini-3.5-flash-lite",
+  "llm_calls": 1,
+  "actions": 0,
+  "trajectory": [
+   "finish"
+  ],
+  "seconds": 1.12,
+  "answer": "Метрика якості пошуку — це кількісний показник, який використовується для оцінки того, наскільки добре пошукова або рекомендаційна система знаходить і ранжує релевантні документи чи товари відповідно до запиту користувача. Вона дозволяє порівнювати різні алгоритми між собою та визначати ефективність оновлень системи."
+ },
+ {
+  "id": "E",
+  "system": "adk-agent",
+  "run": 2,
+  "model": "gemini-3.5-flash-lite",
+  "llm_calls": 1,
+  "actions": 0,
+  "trajectory": [
+   "finish"
+  ],
+  "seconds": 0.93,
+  "answer": "Метрика якості пошуку — це кількісний показник, який використовується для оцінки того, наскільки добре пошукова або рекомендаційна система знаходить і ранжує релевантні документи чи товари відповідно до запиту користувача. \n\nЦі метрики допомагають порівнювати різні алгоритми, вимірювати покращення після оновлень та розуміти, наскільки результати задовольняють інформаційні потреби користувачів. Вони зазвичай базуються на порівнянні видачі системи з еталонними (ручними чи зафіксованими) оцінками релевантності."
+ },
+ {
+  "id": "E",
+  "system": "adk-agent",
+  "run": 3,
+  "model": "gemini-3.5-flash-lite",
+  "llm_calls": 1,
+  "actions": 0,
+  "trajectory": [
+   "finish"
+  ],
+  "seconds": 1.2,
+  "answer": "Метрика якості пошуку — це кількісний показник, який використовується для оцінки того, наскільки добре пошукова або рекомендаційна система знаходить і ранжує релевантні документи чи товари відповідно до запиту користувача. Вони допомагають порівнювати різні алгоритми між собою та розуміти, наскільки результати задовольняють потреби користувачів."
+ },
+ {
+  "id": "F",
+  "system": "adk-agent",
+  "run": 1,
+  "model": "gemini-3.5-flash-lite",
+  "llm_calls": 3,
+  "actions": 4,
+  "trajectory": [
+   "list_metrics_by_type(rank-aware)",
+   "lookup_metric(map)",
+   "lookup_metric(mrr)",
+   "lookup_metric(ndcg)",
+   "finish"
+  ],
+  "seconds": 11.37,
+  "answer": "Порядок результатів враховують такі метрики (list_metrics_by_type): **map**, **mrr**, **ndcg**.\n\nКороткий опис кожної з них на основі перевірених даних:\n\n* **MAP (Mean Average Precision):** середнє за запитами значень Average Precision; AP це середнє значень precision у позиціях кожного релевантного документа (Manning et al., 2008, розд. 8.4).\n* **MRR (Mean Reciprocal Rank):** середнє за запитами значення 1/rank, де rank це позиція першого релевантного результату; якщо релевантного результату немає, внесок запиту дорівнює 0 (Voorhees, 1999).\n* **nDCG:** DCG підсумовує релевантність документів з дисконтом за позицією (ділення на log2 позиції), а потім нормується на DCG ідеального ранжування, тому значення лежить від 0 до 1; підтримує градуйовану релевантність (Järvelin, Kekäläinen, 2002)."
+ },
+ {
+  "id": "F",
+  "system": "adk-agent",
+  "run": 2,
+  "model": "gemini-3.5-flash-lite",
+  "llm_calls": 3,
+  "actions": 4,
+  "trajectory": [
+   "list_metrics_by_type(rank-aware)",
+   "lookup_metric(map)",
+   "lookup_metric(mrr)",
+   "lookup_metric(ndcg)",
+   "finish"
+  ],
+  "seconds": 6.97,
+  "answer": "Порядок результатів враховують такі ранжирувальні метрики (rank-aware):\n\n* **MAP (Mean Average Precision):** середнє за запитами значень Average Precision; AP це середнє значень precision у позиціях кожного релевантного документа (Manning et al., 2008, розд. 8.4).\n* **MRR (Mean Reciprocal Rank):** середнє за запитами значення 1/rank, де rank це позиція першого релевантного результату; якщо релевантного результату немає, внесок запиту дорівнює 0 (Voorhees, 1999).\n* **nDCG:** DCG підсумовує релевантність документів з дисконтом за позицією (ділення на log2 позиції), а потім нормується на DCG ідеального ранжування, тому значення лежить від 0 до 1; підтримує градуйовану релевантність (Järvelin, Kekäläinen, 2002)."
+ },
+ {
+  "id": "F",
+  "system": "adk-agent",
+  "run": 3,
+  "model": "gemini-3.5-flash-lite",
+  "llm_calls": 3,
+  "actions": 4,
+  "trajectory": [
+   "list_metrics_by_type(rank-aware)",
+   "lookup_metric(map)",
+   "lookup_metric(mrr)",
+   "lookup_metric(ndcg)",
+   "finish"
+  ],
+  "seconds": 8.23,
+  "answer": "Метрики, які враховують порядок результатів (rank-aware):\n\n* **MAP (Mean Average Precision):** середнє за запитами значень Average Precision; AP це середнє значень precision у позиціях кожного релевантного документа (Manning et al., 2008, розд. 8.4).\n* **MRR (Mean Reciprocal Rank):** середнє за запитами значення 1/rank, де rank це позиція першого релевантного результату; якщо релевантного результату немає, внесок запиту дорівнює 0 (Voorhees, 1999).\n* **nDCG:** DCG підсумовує релевантність документів з дисконтом за позицією (ділення на log2 позиції), а потім нормується на DCG ідеального ранжування, тому значення лежить від 0 до 1; підтримує градуйовану релевантність (Järvelin, Kekäläinen, 2002)."
+ }
+]
